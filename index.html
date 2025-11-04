@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Water Safety Map - Butuan Prototype</title>
+
+  <!-- leaflet api for map -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- top nav UI -->
+  <header class="topbar">
+    <div class="brand">Live 'WaterSafety' Map by AquaGuard</div>
+    <nav class="nav-buttons">
+      <button id="btnSafe" class="nav-btn">See Safe Areas</button>
+      <button id="btnContam" class="nav-btn">See Contaminated Areas</button>
+      <button id="btnFlood" class="nav-btn">See Flood Risks</button>
+      <button id="btnReset" class="nav-btn">Reset View</button>
+    </nav>
+  </header>
+
+  <!-- map canvas/container-->
+  <main>
+    <div id="map"></div>
+
+    <!-- legend floating -->
+    <aside id="legend" class="legend">
+      <h4>Legend</h4>
+      <div><span class="legend-swatch safe"></span> Safe water</div>
+      <div><span class="legend-swatch medium"></span> Medium risk</div>
+      <div><span class="legend-swatch high"></span> High risk</div>
+    </aside>
+
+    <!-- info per floating legend/marker -->
+    <aside id="infoSummary" class="info-summary">
+        <h4>Risk Overview</h4>
+        <div><b>Human Cases:</b> 2 (low)</div>
+        <div><b>Rat Activity:</b> Mild</div>
+        <div><b>Mosquito Reports:</b> Moderate</div>
+        <div><b>Water Quality:</b> Good</div>
+    </aside>
+
+    <!-- info button -->
+    <button id="infoBtn" class="info-btn">i</button>
+
+    <!-- info panel about places and health indicators -->
+    <div id="infoPanel" class="info-panel">
+          <button id="closeInfo" class="close-btn">&larr; Back</button>
+      <h3>Water Safety Information</h3>
+      <section>
+        <h4>Health Risks by Zone</h4>
+        <ul>
+          <li><b>Safe (Green):</b> Generally clean water, low contamination risk.</li>
+          <li><b>Medium (Yellow):</b> Potential bacterial presence, moderate contamination risk</li>
+          <li><b>High (Red):</b> Contaminated or stagnant water, avoid at all costs.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Common Flood Related Diseases</h4>
+        <p>Contaminated floods may cause diseases such as:</p>
+        <ul>
+          <li>Leptospirosis</li>
+          <li>Diarrhea & Cholera</li>
+          <li>Skin Infections</li>
+          <li>Dengue Fever</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Nearby Hospitals in Butuan</h4>
+        <ul>
+          <li>Butuan Doctors</li>
+          <li>MJ Santos</li>
+          <li>Caraga Regional</li>
+          <li>Ace Hospital</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Emergency Hotlines</h4>
+        <ul>
+          <li>911 - National Emergency Hotline</li>
+          <li>117 - Local Police / Rescue</li>
+          <li>DOH Caraga: (085) 342-5688</li>
+        </ul>
+        <section>
+            <header> Powered By AquaGuard </header>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <!-- additional leaflet map utlities-->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
+  <script src="data.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>

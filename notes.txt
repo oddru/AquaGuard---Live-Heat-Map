@@ -1,0 +1,3 @@
+Heatmaps of human cases, rat activity, mosquito reports, and water quality
+other Features, need EMR next component
+
